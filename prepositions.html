@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prepositions Master | أدوات الجر</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --c1:#FF6B6B;--c2:#FFD93D;--c3:#6BCB77;--c4:#4D96FF;
+  --c5:#FF922B;--c6:#cc5de8;--c7:#20c997;--c8:#f06595;
+  --dark:#1a1a2e;--text:#2d3436;--bg:#f0f4ff;
+  --radius:16px;--shadow:0 4px 20px rgba(0,0,0,0.1);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+.ar{font-family:'Tajawal',sans-serif;direction:rtl;}
+
+/* WELCOME */
+#welcome{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);
+  padding:40px 24px;text-align:center;position:relative;overflow:hidden;
+}
+#welcome::before{
+  content:'';position:absolute;top:-100px;right:-100px;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,107,107,0.15) 0%,transparent 70%);
+}
+#welcome::after{
+  content:'';position:absolute;bottom:-100px;left:-100px;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(77,150,255,0.15) 0%,transparent 70%);
+}
+.welcome-emoji{font-size:72px;margin-bottom:20px;animation:float 3s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+.welcome-en{font-size:28px;font-weight:900;color:white;line-height:1.3;margin-bottom:12px;}
+.welcome-en span{color:var(--c2);}
+.welcome-ar{font-family:'Tajawal',sans-serif;font-size:26px;font-weight:800;color:white;direction:rtl;margin-bottom:8px;}
+.welcome-ar span{color:var(--c8);}
+.welcome-sub-en{font-size:15px;color:rgba(255,255,255,0.6);margin-bottom:8px;}
+.welcome-sub-ar{font-family:'Tajawal',sans-serif;font-size:14px;color:rgba(255,255,255,0.6);direction:rtl;margin-bottom:40px;}
+.start-btn{
+  background:var(--c2);color:var(--dark);border:none;border-radius:50px;
+  padding:16px 48px;font-size:18px;font-weight:900;cursor:pointer;
+  font-family:'Nunito',sans-serif;box-shadow:0 6px 30px rgba(255,217,61,0.4);
+  transition:all 0.2s;position:relative;z-index:1;
+}
+.start-btn:hover{transform:translateY(-3px);box-shadow:0 10px 40px rgba(255,217,61,0.5);}
+.start-btn .btn-ar{font-family:'Tajawal',sans-serif;font-size:14px;display:block;font-weight:700;opacity:0.7;margin-top:2px;}
+.dots{display:flex;gap:8px;margin-top:30px;position:relative;z-index:1;}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.3);}
+.dot:nth-child(1){background:var(--c1);}
+.dot:nth-child(2){background:var(--c4);}
+.dot:nth-child(3){background:var(--c3);}
+.dot:nth-child(4){background:var(--c6);}
+.dot:nth-child(5){background:var(--c5);}
+
+/* APP */
+#app{display:none;}
+.app-header{
+  background:var(--dark);color:white;padding:16px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,0.3);
+}
+.app-header h1{font-size:18px;font-weight:900;}
+.app-header h1 span{color:var(--c2);}
+.app-header .ar-title{font-family:'Tajawal',sans-serif;font-size:14px;opacity:0.7;}
+.home-btn{background:rgba(255,255,255,0.1);border:none;color:white;padding:8px 14px;border-radius:20px;cursor:pointer;font-size:13px;font-family:'Nunito',sans-serif;font-weight:700;}
+
+.main-nav{display:flex;gap:8px;overflow-x:auto;padding:14px 16px;background:white;border-bottom:2px solid #eee;scrollbar-width:none;}
+.main-nav::-webkit-scrollbar{display:none;}
+.nav-btn{flex-shrink:0;padding:8px 16px;border-radius:30px;border:2px solid #eee;background:white;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;white-space:nowrap;}
+.nav-btn.active{background:var(--dark);color:white;border-color:var(--dark);}
+.nav-btn:hover:not(.active){border-color:var(--c4);color:var(--c4);}
+
+.screen{display:none;padding:20px;max-width:800px;margin:0 auto;}
+.screen.active{display:block;}
+
+/* HOME SCREEN */
+.home-greeting{background:var(--dark);color:white;border-radius:20px;padding:20px 24px;margin-bottom:20px;display:flex;align-items:center;gap:16px;}
+.home-greeting .greet-text h2{font-size:18px;font-weight:900;}
+.home-greeting .greet-text h2 span{color:var(--c2);}
+.home-greeting .greet-text p{font-family:'Tajawal',sans-serif;font-size:15px;opacity:0.8;direction:rtl;margin-top:4px;}
+.home-greeting .greet-emoji{font-size:40px;}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;}
+.stat-card{background:white;border-radius:var(--radius);padding:16px;text-align:center;box-shadow:var(--shadow);}
+.stat-card .stat-n{font-size:28px;font-weight:900;}
+.stat-card .stat-l{font-size:12px;color:#888;font-family:'Tajawal',sans-serif;}
+.section-title{font-size:16px;font-weight:900;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.section-title .ar{font-size:13px;color:#888;font-weight:700;}
+.prep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:24px;}
+.prep-card{background:white;border-radius:var(--radius);padding:14px 10px;text-align:center;cursor:pointer;border:3px solid transparent;box-shadow:var(--shadow);transition:all 0.2s;}
+.prep-card:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(0,0,0,0.15);}
+.prep-card.done{border-color:var(--c3);}
+.prep-card .prep-en{font-size:22px;font-weight:900;}
+.prep-card .prep-ar{font-size:12px;color:#888;margin-top:3px;font-family:'Tajawal',sans-serif;}
+.prep-card .done-mark{color:var(--c3);font-size:11px;font-weight:700;margin-top:3px;}
+
+/* LESSON */
+.lesson-card{background:white;border-radius:20px;padding:24px;box-shadow:var(--shadow);margin-bottom:20px;}
+.lesson-header{display:flex;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap;}
+.prep-big{font-size:56px;font-weight:900;line-height:1;}
+.lesson-info h2{font-size:24px;font-weight:900;}
+.lesson-info .ar-name{font-family:'Tajawal',sans-serif;font-size:18px;color:#666;}
+.lesson-info .meaning{font-size:13px;color:#999;margin-top:4px;}
+.uses-grid{display:grid;gap:12px;}
+.use-item{border-radius:12px;padding:14px 16px;border-right:5px solid;}
+.use-item .use-en{font-weight:800;font-size:15px;}
+.use-item .use-ar{font-family:'Tajawal',sans-serif;font-size:14px;color:#555;margin-top:4px;direction:rtl;}
+.examples{margin-top:10px;display:grid;gap:6px;}
+.ex{background:rgba(0,0,0,0.04);border-radius:8px;padding:8px 12px;font-size:14px;}
+.ex .ex-ar{font-family:'Tajawal',sans-serif;font-size:13px;color:#777;direction:rtl;margin-top:3px;}
+
+/* EX SECTION */
+.ex-section{background:white;border-radius:20px;padding:24px;box-shadow:var(--shadow);margin-bottom:20px;}
+.ex-section h3{font-size:17px;font-weight:900;margin-bottom:4px;}
+.ex-section .ar-sub{font-family:'Tajawal',sans-serif;font-size:14px;color:#888;direction:rtl;margin-bottom:16px;}
+.q-block{background:#f8f9ff;border-radius:12px;padding:14px;margin-bottom:12px;border:2px solid #eee;transition:border-color 0.2s;}
+.q-block.correct{border-color:var(--c3);background:#f0fff4;}
+.q-block.wrong{border-color:var(--c1);background:#fff5f5;}
+.q-text{font-size:15px;font-weight:700;line-height:1.8;margin-bottom:8px;}
+.q-ar{font-family:'Tajawal',sans-serif;font-size:13px;color:#888;direction:rtl;margin-bottom:10px;}
+.blank-input{border:2px solid #ddd;border-radius:8px;padding:6px 12px;font-size:15px;font-family:'Nunito',sans-serif;font-weight:700;width:120px;text-align:center;outline:none;transition:border-color 0.2s;}
+.blank-input:focus{border-color:var(--c4);}
+.tf-row{display:flex;gap:10px;margin-top:8px;}
+.tf-btn{flex:1;padding:10px;border-radius:10px;border:2px solid #eee;background:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all 0.2s;}
+.tf-btn:hover{border-color:var(--c4);}
+.tf-btn.selected-t{background:var(--c3);color:white;border-color:var(--c3);}
+.tf-btn.selected-f{background:var(--c1);color:white;border-color:var(--c1);}
+.write-input{width:100%;border:2px solid #ddd;border-radius:8px;padding:10px 14px;font-size:14px;font-family:'Nunito',sans-serif;outline:none;resize:vertical;min-height:60px;transition:border-color 0.2s;}
+.write-input:focus{border-color:var(--c4);}
+.feedback{font-size:13px;margin-top:8px;font-weight:700;padding:6px 12px;border-radius:8px;display:none;}
+.feedback.show{display:block;}
+.feedback.ok{background:#d4edda;color:#155724;}
+.feedback.bad{background:#f8d7da;color:#721c24;}
+.check-btn{background:var(--dark);color:white;border:none;border-radius:30px;padding:12px 32px;font-size:15px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;margin-top:16px;transition:all 0.2s;}
+.check-btn:hover{background:#2d2d4e;transform:translateY(-2px);}
+.score-badge{background:var(--c2);color:var(--dark);border-radius:30px;padding:8px 20px;font-weight:900;font-size:16px;display:inline-block;margin-top:16px;}
+
+/* LESSON NAV */
+.lesson-nav{display:flex;gap:10px;justify-content:space-between;margin-top:20px;flex-wrap:wrap;}
+.ln-btn{flex:1;min-width:120px;padding:12px 20px;border-radius:30px;border:2px solid var(--dark);background:white;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all 0.2s;text-align:center;}
+.ln-btn.primary{background:var(--dark);color:white;}
+.ln-btn:hover{transform:translateY(-2px);}
+.ln-btn .ar{font-family:'Tajawal',sans-serif;font-size:12px;opacity:0.7;display:block;margin-top:2px;}
+
+/* REVIEW */
+.review-hero{background:var(--dark);color:white;border-radius:20px;padding:24px;margin-bottom:20px;text-align:center;}
+.review-hero h2{font-size:22px;font-weight:900;margin-bottom:6px;}
+.review-hero p{opacity:0.7;font-size:14px;}
+.review-hero .ar{font-family:'Tajawal',sans-serif;font-size:16px;direction:rtl;opacity:0.8;margin-top:4px;}
+
+/* COLORS per prep */
+.color-0{background:#fff0f0;border-color:var(--c1)!important;}
+.color-1{background:#fff9e6;border-color:var(--c2)!important;}
+.color-2{background:#f0fff4;border-color:var(--c3)!important;}
+.color-3{background:#e8f4ff;border-color:var(--c4)!important;}
+.color-4{background:#fff3e8;border-color:var(--c5)!important;}
+.color-5{background:#faf0ff;border-color:var(--c6)!important;}
+.color-6{background:#e6fff8;border-color:var(--c7)!important;}
+.color-7{background:#fff0f8;border-color:var(--c8)!important;}
+
+.big-en{color:var(--c1);}
+.big-en.c1{color:var(--c1);}
+.big-en.c2{color:var(--c2);}
+.big-en.c3{color:var(--c3);}
+.big-en.c4{color:var(--c4);}
+.big-en.c5{color:var(--c5);}
+.big-en.c6{color:var(--c6);}
+.big-en.c7{color:var(--c7);}
+.big-en.c8{color:var(--c8);}
+
+.progress-bar{height:6px;background:#eee;border-radius:10px;margin-bottom:20px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--c4),var(--c7));border-radius:10px;transition:width 0.4s;}
+</style>
+</head>
+<body>
+
+<!-- WELCOME SCREEN -->
+<div id="welcome">
+  <div class="welcome-emoji">🌸</div>
+  <div class="welcome-en">Welcome, beautiful <span>Nora!</span> 💛</div>
+  <div class="welcome-ar">مرحباً بك يا جميلتي <span>نورة</span> العزيزة 🌷</div>
+  <div class="welcome-sub-en">Your personal English Prepositions trainer</div>
+  <div class="welcome-sub-ar">تطبيقك الخاص لتعلم أدوات الجر الإنجليزية</div>
+  <button class="start-btn" onclick="startApp()">
+    Let's Start! 🚀
+    <span class="btn-ar">يلا نبدأ!</span>
+  </button>
+  <div class="dots">
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="app-header">
+    <button class="home-btn" onclick="showScreen('home')">🏠 Home</button>
+    <div>
+      <h1>Prepositions <span>Master</span></h1>
+      <div class="ar-title">أدوات الجر الإنجليزية</div>
+    </div>
+    <div style="width:80px;"></div>
+  </div>
+
+  <div class="main-nav" id="mainNav">
+    <button class="nav-btn active" onclick="switchNav(this,'home')">🏠 Home</button>
+    <button class="nav-btn" onclick="switchNav(this,'lesson-screen')">📚 Lessons</button>
+    <button class="nav-btn" onclick="switchNav(this,'review-screen')">🏆 Review</button>
+  </div>
+
+  <!-- HOME -->
+  <div class="screen active" id="home">
+    <div class="home-greeting">
+      <span class="greet-emoji">👑</span>
+      <div class="greet-text">
+        <h2>Hello, <span>Nora!</span></h2>
+        <p>أهلاً نورة، تعلمي بالسرعة اللي تناسبك 💕</p>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-n" id="stat-total" style="color:var(--c4)">16</div><div class="stat-l">Total<br>المجموع</div></div>
+      <div class="stat-card"><div class="stat-n" id="stat-done" style="color:var(--c3)">0</div><div class="stat-l">Done<br>مكتملة</div></div>
+      <div class="stat-card"><div class="stat-n" id="stat-pct" style="color:var(--c5)">0%</div><div class="stat-l">Progress<br>التقدم</div></div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="section-title">📖 All Prepositions <span class="ar">كل أدوات الجر</span></div>
+    <div class="prep-grid" id="prepGrid"></div>
+  </div>
+
+  <!-- LESSON SCREEN -->
+  <div class="screen" id="lesson-screen">
+    <div id="lessonContent"></div>
+  </div>
+
+  <!-- REVIEW SCREEN -->
+  <div class="screen" id="review-screen">
+    <div class="review-hero">
+      <h2>🏆 Final Review</h2>
+      <p>All prepositions — all exercise types</p>
+      <div class="ar">المراجعة الشاملة — كل أنواع الأسئلة</div>
+    </div>
+    <div id="reviewContent"></div>
+  </div>
+</div>
+
+<script>
+const PREPS = [
+  {
+    en:"in", ar:"في", color:"c1",
+    meaning:"inside, within / داخل شيء أو مكان أو زمن",
+    uses:[
+      {en:"Place (enclosed space)", ar:"المكان المغلق", ex:[{e:"She is in the room.",a:"هي في الغرفة."},{e:"The keys are in my bag.",a:"المفاتيح في حقيبتي."}]},
+      {en:"Time (months/years/seasons)", ar:"الوقت: الشهور والسنوات والفصول", ex:[{e:"I was born in 1990.",a:"وُلدتُ في ١٩٩٠."},{e:"We travel in summer.",a:"نسافر في الصيف."}]},
+      {en:"Languages / fields", ar:"اللغات والمجالات", ex:[{e:"She speaks in Arabic.",a:"تتكلم بالعربي."},{e:"She has a degree in literature.",a:"لديها درجة في الأدب."}]}
+    ]
+  },
+  {
+    en:"on", ar:"على / في", color:"c2",
+    meaning:"surface, days, dates / على سطح أو يوم أو تاريخ",
+    uses:[
+      {en:"Surface", ar:"فوق سطح", ex:[{e:"The book is on the table.",a:"الكتاب على الطاولة."},{e:"There's a cat on the roof.",a:"يوجد قط على السطح."}]},
+      {en:"Days & dates", ar:"الأيام والتواريخ", ex:[{e:"I work on Mondays.",a:"أعمل يوم الاثنين."},{e:"Her birthday is on March 5.",a:"عيد ميلادها في ٥ مارس."}]},
+      {en:"Media / transport", ar:"الوسائط والمواصلات", ex:[{e:"I watched it on TV.",a:"شاهدته على التلفاز."},{e:"She travels on the bus.",a:"تسافر بالحافلة."}]}
+    ]
+  },
+  {
+    en:"at", ar:"في / عند", color:"c3",
+    meaning:"specific point in place or time / نقطة محددة في المكان أو الوقت",
+    uses:[
+      {en:"Specific place", ar:"مكان محدد", ex:[{e:"She is at the door.",a:"هي عند الباب."},{e:"We met at the airport.",a:"التقينا في المطار."}]},
+      {en:"Exact time", ar:"وقت محدد", ex:[{e:"The meeting is at 9 AM.",a:"الاجتماع الساعة ٩ صباحاً."},{e:"She wakes up at dawn.",a:"تستيقظ عند الفجر."}]},
+      {en:"Activities", ar:"الأنشطة", ex:[{e:"She's good at drawing.",a:"هي جيدة في الرسم."},{e:"He laughed at the joke.",a:"ضحك على النكتة."}]}
+    ]
+  },
+  {
+    en:"by", ar:"بواسطة / بجانب / قبل", color:"c4",
+    meaning:"next to, no later than, by means of / بجانب أو وسيلة أو حد زمني",
+    uses:[
+      {en:"Next to / beside", ar:"بجانب", ex:[{e:"Sit by the window.",a:"اجلس بجانب النافذة."},{e:"The shop is by the park.",a:"المحل بجانب الحديقة."}]},
+      {en:"Deadline", ar:"الحد الزمني", ex:[{e:"Submit the work by Friday.",a:"سلّم العمل قبل الجمعة."},{e:"I'll be home by 8.",a:"سأكون في البيت قبل الثامنة."}]},
+      {en:"Means / agent", ar:"الوسيلة أو الفاعل", ex:[{e:"Travel by plane.",a:"سافري بالطائرة."},{e:"The book was written by Nora.",a:"الكتاب كُتب بواسطة نورة."}]}
+    ]
+  },
+  {
+    en:"for", ar:"لـ / من أجل / لمدة", color:"c5",
+    meaning:"purpose, duration, recipient / الغرض أو المدة أو المستفيد",
+    uses:[
+      {en:"Purpose / benefit", ar:"الغرض أو المستفيد", ex:[{e:"This gift is for you.",a:"هذه الهدية لك."},{e:"She fights for justice.",a:"تناضل من أجل العدالة."}]},
+      {en:"Duration of time", ar:"مدة زمنية", ex:[{e:"I waited for two hours.",a:"انتظرتُ لساعتين."},{e:"She lived there for years.",a:"عاشت هناك لسنوات."}]},
+      {en:"Reasons / opinions", ar:"الأسباب والآراء", ex:[{e:"Famous for its coffee.",a:"مشهورة بقهوتها."},{e:"For me, reading is key.",a:"بالنسبة لي، القراءة مهمة."}]}
+    ]
+  },
+  {
+    en:"from", ar:"من", color:"c6",
+    meaning:"origin, starting point / نقطة البداية أو المصدر",
+    uses:[
+      {en:"Origin / place", ar:"المصدر والمكان", ex:[{e:"She is from Saudi Arabia.",a:"هي من المملكة العربية السعودية."},{e:"This fabric is from India.",a:"هذا القماش من الهند."}]},
+      {en:"Starting time", ar:"بداية الوقت", ex:[{e:"Open from 9 to 5.",a:"مفتوح من ٩ حتى ٥."},{e:"From now on, I'll read daily.",a:"من الآن سأقرأ يومياً."}]},
+      {en:"Separation / distance", ar:"الفصل والبُعد", ex:[{e:"Keep away from trouble.",a:"ابتعدي عن المشاكل."},{e:"Far from home.",a:"بعيدة عن البيت."}]}
+    ]
+  },
+  {
+    en:"to", ar:"إلى / لـ", color:"c7",
+    meaning:"direction, recipient, range / الاتجاه أو المتلقي أو النطاق",
+    uses:[
+      {en:"Direction / destination", ar:"الاتجاه والوجهة", ex:[{e:"She went to the market.",a:"ذهبت إلى السوق."},{e:"Turn to the right.",a:"الفتي يميناً."}]},
+      {en:"Recipient", ar:"المتلقي", ex:[{e:"Give this to Nora.",a:"أعطِ هذا لنورة."},{e:"Write a letter to her.",a:"اكتبي لها رسالة."}]},
+      {en:"Time range", ar:"النطاق الزمني", ex:[{e:"From 8 to 10 AM.",a:"من الثامنة حتى العاشرة."},{e:"Quarter to five.",a:"الخامسة إلا ربع."}]}
+    ]
+  },
+  {
+    en:"with", ar:"مع / بـ", color:"c8",
+    meaning:"accompaniment, instrument / الرفقة أو الأداة",
+    uses:[
+      {en:"Accompaniment", ar:"الرفقة", ex:[{e:"She came with her friend.",a:"جاءت مع صديقتها."},{e:"I had tea with milk.",a:"شربتُ شاياً بالحليب."}]},
+      {en:"Instrument / means", ar:"الأداة والوسيلة", ex:[{e:"Write with a pen.",a:"اكتبي بقلم."},{e:"She painted with oil.",a:"رسمت بالألوان الزيتية."}]},
+      {en:"Having / possession", ar:"الامتلاك", ex:[{e:"A woman with blue eyes.",a:"امرأة ذات عيون زرقاء."},{e:"The room with the view.",a:"الغرفة التي تطل على المنظر."}]}
+    ]
+  },
+  {
+    en:"about", ar:"عن / حول / تقريباً", color:"c1",
+    meaning:"topic, approximately / الموضوع أو التقريب",
+    uses:[
+      {en:"Topic / subject", ar:"الموضوع", ex:[{e:"Tell me about your book.",a:"حدثيني عن كتابك."},{e:"She knows about this.",a:"هي تعرف عن هذا."}]},
+      {en:"Approximately", ar:"تقريباً", ex:[{e:"About 50 books.",a:"حوالي ٥٠ كتاباً."},{e:"She's about 30 years old.",a:"عمرها حوالي ٣٠ سنة."}]},
+      {en:"Concern / worry", ar:"القلق والاهتمام", ex:[{e:"She cares about her cats.",a:"تهتم بقططها."},{e:"Don't worry about it.",a:"لا تقلقي بشأنه."}]}
+    ]
+  },
+  {
+    en:"between", ar:"بين (اثنين)", color:"c2",
+    meaning:"in the middle of two things / بين شيئين محددين",
+    uses:[
+      {en:"Two things / people", ar:"بين شيئين أو شخصين", ex:[{e:"Sit between Ali and Sara.",a:"اجلسي بين علي وسارة."},{e:"The shop is between two cafes.",a:"المحل بين مقهيين."}]},
+      {en:"Time range (two points)", ar:"بين نقطتين زمنيتين", ex:[{e:"Between 2 and 4 PM.",a:"بين الساعة ٢ و٤ مساءً."},{e:"Between Monday and Thursday.",a:"بين الاثنين والخميس."}]},
+      {en:"Choices / differences", ar:"الخيارات والفروقات", ex:[{e:"Choose between these two.",a:"اختاري بين هذين."},{e:"The difference between cats and dogs.",a:"الفرق بين القطط والكلاب."}]}
+    ]
+  },
+  {
+    en:"among", ar:"بين (أكثر من اثنين)", color:"c3",
+    meaning:"surrounded by many / وسط مجموعة",
+    uses:[
+      {en:"Group of many", ar:"وسط مجموعة كبيرة", ex:[{e:"She was among friends.",a:"كانت بين أصدقائها."},{e:"Popular among readers.",a:"محبوبة بين القراء."}]},
+      {en:"Distribution", ar:"التوزيع", ex:[{e:"Divide it among yourselves.",a:"وزّعوه بينكم."},{e:"Among the best in the field.",a:"من بين الأفضل في المجال."}]},
+      {en:"Hidden within", ar:"مختبئ وسط", ex:[{e:"Hidden among the books.",a:"مختبئ بين الكتب."},{e:"Among the pages.",a:"بين الصفحات."}]}
+    ]
+  },
+  {
+    en:"under", ar:"تحت", color:"c4",
+    meaning:"below, less than, governed by / تحت أو أقل من",
+    uses:[
+      {en:"Physical position", ar:"الموضع المادي", ex:[{e:"The cat is under the bed.",a:"القطة تحت السرير."},{e:"Under the bridge.",a:"تحت الجسر."}]},
+      {en:"Less than / below", ar:"أقل من", ex:[{e:"Under 18 years old.",a:"أقل من ١٨ سنة."},{e:"Under budget.",a:"ضمن الميزانية."}]},
+      {en:"Under condition / authority", ar:"تحت شرط أو سلطة", ex:[{e:"Under pressure.",a:"تحت الضغط."},{e:"Under construction.",a:"قيد الإنشاء."}]}
+    ]
+  },
+  {
+    en:"over", ar:"فوق / أكثر من / عبر", color:"c5",
+    meaning:"above, more than, across / فوق أو أكثر من أو عبر مساحة",
+    uses:[
+      {en:"Above / on top", ar:"فوق", ex:[{e:"The lamp is over the table.",a:"المصباح فوق الطاولة."},{e:"Clouds over the city.",a:"غيوم فوق المدينة."}]},
+      {en:"More than", ar:"أكثر من", ex:[{e:"Over 100 books.",a:"أكثر من ١٠٠ كتاب."},{e:"Over two years.",a:"أكثر من سنتين."}]},
+      {en:"Across / covering", ar:"عبر أو يغطي", ex:[{e:"She jumped over the fence.",a:"قفزت فوق السياج."},{e:"Spread all over the world.",a:"منتشر في كل أنحاء العالم."}]}
+    ]
+  },
+  {
+    en:"through", ar:"عبر / خلال / بسبب", color:"c6",
+    meaning:"from one side to the other / من جانب لآخر أو خلال فترة",
+    uses:[
+      {en:"From one end to the other", ar:"من طرف لآخر", ex:[{e:"Walk through the park.",a:"تمشي عبر الحديقة."},{e:"Light came through the window.",a:"الضوء دخل من خلال النافذة."}]},
+      {en:"During a period", ar:"خلال فترة", ex:[{e:"Through the years.",a:"على مر السنين."},{e:"Through the night.",a:"طوال الليل."}]},
+      {en:"By means of", ar:"بواسطة", ex:[{e:"She found it through research.",a:"وجدته عن طريق البحث."},{e:"Through hard work.",a:"بواسطة العمل الجاد."}]}
+    ]
+  },
+  {
+    en:"before", ar:"قبل", color:"c7",
+    meaning:"earlier in time or order / قبل في الوقت أو الترتيب",
+    uses:[
+      {en:"Earlier in time", ar:"أسبق في الوقت", ex:[{e:"Arrive before noon.",a:"وصلي قبل الظهر."},{e:"Before the meeting starts.",a:"قبل بدء الاجتماع."}]},
+      {en:"In front of / in order", ar:"أمام أو في الترتيب", ex:[{e:"Before everything else.",a:"قبل كل شيء."},{e:"The chapter before this one.",a:"الفصل الذي قبل هذا."}]},
+      {en:"In the presence of", ar:"أمام / بحضور", ex:[{e:"She spoke before the crowd.",a:"تكلمت أمام الجمهور."},{e:"Stand before the judge.",a:"قف أمام القاضي."}]}
+    ]
+  },
+  {
+    en:"after", ar:"بعد", color:"c8",
+    meaning:"later in time or order / لاحق في الوقت أو الترتيب",
+    uses:[
+      {en:"Later in time", ar:"لاحق في الوقت", ex:[{e:"After the rain, sunshine.",a:"بعد المطر تأتي الشمس."},{e:"She reads after dinner.",a:"تقرأ بعد العشاء."}]},
+      {en:"Following in order", ar:"يلي في الترتيب", ex:[{e:"The chapter after this.",a:"الفصل الذي بعد هذا."},{e:"One after the other.",a:"واحداً تلو الآخر."}]},
+      {en:"In pursuit of", ar:"في سعي وراء", ex:[{e:"Run after your dreams.",a:"اركضي وراء أحلامك."},{e:"Named after her grandmother.",a:"سُميت باسم جدتها."}]}
+    ]
+  }
+];
+
+const COLORS=['c1','c2','c3','c4','c5','c6','c7','c8'];
+function getColor(i){return COLORS[i%8];}
+
+let done=JSON.parse(localStorage.getItem('prep_done')||'[]');
+let currentPrep=0;
+
+function startApp(){
+  document.getElementById('welcome').style.display='none';
+  document.getElementById('app').style.display='block';
+  renderGrid();updateStats();
+}
+
+function renderGrid(){
+  const g=document.getElementById('prepGrid');
+  g.innerHTML='';
+  PREPS.forEach((p,i)=>{
+    const d=done.includes(i);
+    const colors=['#FF6B6B','#FFD93D','#6BCB77','#4D96FF','#FF922B','#cc5de8','#20c997','#f06595'];
+    const div=document.createElement('div');
+    div.className='prep-card'+(d?' done':'');
+    div.style.borderColor=d?'#6BCB77':colors[i%8];
+    div.innerHTML=`<div class="prep-en" style="color:${colors[i%8]}">${p.en}</div><div class="prep-ar">${p.ar}</div>${d?'<div class="done-mark">✓ Done</div>':''}`;
+    div.onclick=()=>openLesson(i);
+    g.appendChild(div);
+  });
+}
+
+function updateStats(){
+  document.getElementById('stat-done').textContent=done.length;
+  const pct=Math.round(done.length/PREPS.length*100);
+  document.getElementById('stat-pct').textContent=pct+'%';
+  document.getElementById('prog-fill').style.width=pct+'%';
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id==='home'){renderGrid();updateStats();}
+  if(id==='review-screen'){renderReview();}
+}
+
+function switchNav(btn,screenId){
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  showScreen(screenId);
+}
+
+function openLesson(idx){
+  currentPrep=idx;
+  const p=PREPS[idx];
+  const colors=['#FF6B6B','#FFD93D','#6BCB77','#4D96FF','#FF922B','#cc5de8','#20c997','#f06595'];
+  const bgColors=['#fff0f0','#fffbe6','#f0fff4','#e8f4ff','#fff3e8','#faf0ff','#e6fff8','#fff0f8'];
+  const c=colors[idx%8];
+  const bg=bgColors[idx%8];
+
+  let usesHTML=p.uses.map(u=>`
+    <div class="use-item" style="background:${bg};border-color:${c}">
+      <div class="use-en">📌 ${u.en}</div>
+      <div class="use-ar">${u.ar}</div>
+      <div class="examples">${u.ex.map(e=>`<div class="ex"><b>${e.e}</b><div class="ex-ar">${e.a}</div></div>`).join('')}</div>
+    </div>`).join('');
+
+  const fillQs=generateFill(p,idx);
+  const tfQs=generateTF(p,idx);
+  const writeQs=generateWrite(p,idx);
+
+  document.getElementById('lessonContent').innerHTML=`
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <div class="prep-big" style="color:${c}">${p.en}</div>
+        <div class="lesson-info">
+          <h2>${p.en.toUpperCase()}</h2>
+          <div class="ar-name">${p.ar}</div>
+          <div class="meaning">${p.meaning}</div>
+        </div>
+      </div>
+      <div class="uses-grid">${usesHTML}</div>
+    </div>
+
+    <div class="ex-section">
+      <h3>✏️ Fill in the Blanks — فراغات</h3>
+      <div class="ar-sub">أكملي الجملة باستخدام "${p.en}" — Complete with "${p.en}"</div>
+      ${fillQs}
+      <button class="check-btn" onclick="checkFill(${idx})">Check Answers / تحقق ✓</button>
+      <div id="fill-score-${idx}"></div>
+    </div>
+
+    <div class="ex-section">
+      <h3>✅ True or False — صح أو خطأ</h3>
+      <div class="ar-sub">هل الجملة صحيحة؟ — Is the sentence correct?</div>
+      ${tfQs}
+      <button class="check-btn" onclick="checkTF(${idx})">Check Answers / تحقق ✓</button>
+      <div id="tf-score-${idx}"></div>
+    </div>
+
+    <div class="ex-section">
+      <h3>✍️ Write Your Own — اكتبي جملتك</h3>
+      <div class="ar-sub">أكتبي ٧ جمل باستخدام "${p.en}" — Write 7 sentences using "${p.en}"</div>
+      ${writeQs}
+      <button class="check-btn" onclick="checkWrite(${idx})">Submit / أرسلي ✓</button>
+      <div id="write-score-${idx}"></div>
+    </div>
+
+    <div class="lesson-nav">
+      ${idx>0?`<button class="ln-btn" onclick="openLesson(${idx-1})">← Previous<span class="ar">السابق</span></button>`:'<div></div>'}
+      <button class="ln-btn primary" onclick="markDone(${idx})">✓ Mark Done<span class="ar">اعتبريه منتهي</span></button>
+      ${idx<PREPS.length-1?`<button class="ln-btn" onclick="openLesson(${idx+1})">Next →<span class="ar">التالي</span></button>`:'<button class="ln-btn" onclick="switchNav(document.querySelectorAll(\'.nav-btn\')[2],\'review-screen\')">🏆 Review<span class="ar">المراجعة</span></button>'}
+    </div>
+  `;
+  showScreen('lesson-screen');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.nav-btn')[1].classList.add('active');
+}
+
+function generateFill(p,idx){
+  const sentences=[
+    {s:`She is ___ the office right now.`,a:p.en,ar:`هي ___ المكتب الآن.`},
+    {s:`The meeting starts ___ 10 AM.`,a:p.en,ar:`الاجتماع يبدأ ___ العاشرة صباحاً.`},
+    {s:`I bought this book ___ you.`,a:p.en,ar:`اشتريتُ هذا الكتاب ___ لك.`},
+    {s:`She traveled ___ London last week.`,a:p.en,ar:`سافرت ___ لندن الأسبوع الماضي.`},
+    {s:`The cat is sitting ___ the chair.`,a:p.en,ar:`القطة جالسة ___ الكرسي.`},
+    {s:`We have been friends ___ years.`,a:p.en,ar:`نحن أصدقاء ___ سنوات.`},
+    {s:`She wrote a story ___ her life.`,a:p.en,ar:`كتبت قصة ___ حياتها.`},
+  ];
+  return sentences.map((q,i)=>`
+    <div class="q-block" id="fill-${idx}-${i}">
+      <div class="q-text">${i+1}. ${q.s.replace('___',`<input class="blank-input" id="fi-${idx}-${i}" placeholder="___">`)}</div>
+      <div class="q-ar">${q.ar}</div>
+      <div class="feedback" id="ffb-${idx}-${i}"></div>
+    </div>`).join('');
+}
+
+function checkFill(idx){
+  let score=0;
+  for(let i=0;i<7;i++){
+    const inp=document.getElementById(`fi-${idx}-${i}`);
+    const block=document.getElementById(`fill-${idx}-${i}`);
+    const fb=document.getElementById(`ffb-${idx}-${i}`);
+    const val=(inp.value||'').trim().toLowerCase();
+    const ans=PREPS[idx].en.toLowerCase();
+    if(val===ans){
+      score++;block.className='q-block correct';
+      fb.textContent='✓ Correct! صح';fb.className='feedback show ok';
+    } else {
+      block.className='q-block wrong';
+      fb.textContent=`✗ Answer: "${PREPS[idx].en}" | الإجابة: "${PREPS[idx].en}"`;
+      fb.className='feedback show bad';
+    }
+  }
+  document.getElementById(`fill-score-${idx}`).innerHTML=`<div class="score-badge">Score: ${score}/7 | النتيجة: ${score}/٧</div>`;
+}
+
+function generateTF(p,idx){
+  const items=[
+    {s:`"${p.en}" can be used to indicate location.`,correct:true,ar:`يمكن استخدام "${p.en}" للدلالة على المكان.`},
+    {s:`"${p.en}" is a verb in English.`,correct:false,ar:`"${p.en}" هو فعل في الإنجليزية.`},
+    {s:`You can use "${p.en}" in a sentence with a noun.`,correct:true,ar:`يمكنك استخدام "${p.en}" في جملة مع اسم.`},
+    {s:`"${p.en}" always comes after the verb.`,correct:false,ar:`"${p.en}" يأتي دائماً بعد الفعل.`},
+    {s:`"${p.en}" is a preposition of time or place.`,correct:true,ar:`"${p.en}" هو حرف جر للوقت أو المكان.`},
+    {s:`Prepositions like "${p.en}" can connect ideas in a sentence.`,correct:true,ar:`حروف الجر مثل "${p.en}" تربط الأفكار في الجملة.`},
+    {s:`"${p.en}" means the same as "because".`,correct:false,ar:`"${p.en}" تعني نفس شيء "because".`},
+  ];
+  return items.map((q,i)=>`
+    <div class="q-block" id="tf-${idx}-${i}">
+      <div class="q-text">${i+1}. ${q.s}</div>
+      <div class="q-ar">${q.ar}</div>
+      <div class="tf-row">
+        <button class="tf-btn" id="tf-t-${idx}-${i}" onclick="selectTF(${idx},${i},'true')">✓ True / صح</button>
+        <button class="tf-btn" id="tf-f-${idx}-${i}" onclick="selectTF(${idx},${i},'false')">✗ False / خطأ</button>
+      </div>
+      <div class="feedback" id="tfb-${idx}-${i}"></div>
+    </div>`).join('');
+}
+
+const tfAnswers={};
+function selectTF(idx,i,val){
+  if(!tfAnswers[idx])tfAnswers[idx]={};
+  tfAnswers[idx][i]=val;
+  document.getElementById(`tf-t-${idx}-${i}`).className='tf-btn'+(val==='true'?' selected-t':'');
+  document.getElementById(`tf-f-${idx}-${i}`).className='tf-btn'+(val==='false'?' selected-f':'');
+}
+
+function checkTF(idx){
+  const corrects=[true,false,true,false,true,true,false];
+  let score=0;
+  for(let i=0;i<7;i++){
+    const block=document.getElementById(`tf-${idx}-${i}`);
+    const fb=document.getElementById(`tfb-${idx}-${i}`);
+    const ans=tfAnswers[idx]&&tfAnswers[idx][i];
+    const correct=corrects[i].toString();
+    if(ans===correct){
+      score++;block.className='q-block correct';
+      fb.textContent='✓ Correct! صح';fb.className='feedback show ok';
+    } else {
+      block.className='q-block wrong';
+      fb.textContent=`✗ Answer: ${corrects[i]?'True / صح':'False / خطأ'}`;
+      fb.className='feedback show bad';
+    }
+  }
+  document.getElementById(`tf-score-${idx}`).innerHTML=`<div class="score-badge">Score: ${score}/7 | النتيجة: ${score}/٧</div>`;
+}
+
+function generateWrite(p,idx){
+  const prompts=[
+    {en:`Write a sentence using "${p.en}" about a place.`,ar:`اكتبي جملة بـ "${p.en}" عن مكان.`},
+    {en:`Write a sentence using "${p.en}" about time.`,ar:`اكتبي جملة بـ "${p.en}" عن وقت.`},
+    {en:`Write a sentence using "${p.en}" about a person.`,ar:`اكتبي جملة بـ "${p.en}" عن شخص.`},
+    {en:`Write a sentence using "${p.en}" about an activity.`,ar:`اكتبي جملة بـ "${p.en}" عن نشاط.`},
+    {en:`Write a sentence using "${p.en}" about your life.`,ar:`اكتبي جملة بـ "${p.en}" عن حياتك.`},
+    {en:`Write a question using "${p.en}".`,ar:`اكتبي سؤالاً باستخدام "${p.en}".`},
+    {en:`Write a negative sentence using "${p.en}".`,ar:`اكتبي جملة نفي باستخدام "${p.en}".`},
+  ];
+  return prompts.map((q,i)=>`
+    <div class="q-block" id="wr-${idx}-${i}">
+      <div class="q-text">${i+1}. ${q.en}</div>
+      <div class="q-ar">${q.ar}</div>
+      <textarea class="write-input" id="wi-${idx}-${i}" placeholder="Write here... / اكتبي هنا..."></textarea>
+      <div class="feedback" id="wfb-${idx}-${i}"></div>
+    </div>`).join('');
+}
+
+function checkWrite(idx){
+  let score=0;
+  for(let i=0;i<7;i++){
+    const val=(document.getElementById(`wi-${idx}-${i}`).value||'').trim();
+    const fb=document.getElementById(`wfb-${idx}-${i}`);
+    const block=document.getElementById(`wr-${idx}-${i}`);
+    if(val.length>5&&val.toLowerCase().includes(PREPS[idx].en)){
+      score++;block.className='q-block correct';
+      fb.textContent='✓ Great! You used "'+PREPS[idx].en+'" correctly. ممتاز!';
+      fb.className='feedback show ok';
+    } else if(val.length<5){
+      block.className='q-block wrong';
+      fb.textContent='✗ Please write a complete sentence. / اكتبي جملة كاملة.';
+      fb.className='feedback show bad';
+    } else {
+      block.className='q-block wrong';
+      fb.textContent=`✗ Don't forget to use "${PREPS[idx].en}"! / لا تنسي استخدام "${PREPS[idx].en}"!`;
+      fb.className='feedback show bad';
+    }
+  }
+  document.getElementById(`write-score-${idx}`).innerHTML=`<div class="score-badge">Score: ${score}/7 | النتيجة: ${score}/٧</div>`;
+}
+
+function markDone(idx){
+  if(!done.includes(idx)){done.push(idx);localStorage.setItem('prep_done',JSON.stringify(done));}
+  renderGrid();updateStats();
+  const btn=document.querySelector('.ln-btn.primary');
+  if(btn){btn.textContent='✓ Done! أحسنتِ 🌟';btn.style.background='var(--c3)';}
+}
+
+function renderReview(){
+  const mixedQs=[];
+  PREPS.forEach((p,pi)=>{
+    mixedQs.push({type:'fill',prep:p,idx:pi});
+    mixedQs.push({type:'tf',prep:p,idx:pi});
+    mixedQs.push({type:'write',prep:p,idx:pi});
+  });
+  const sample=mixedQs.sort(()=>Math.random()-0.5).slice(0,30);
+  const colors=['#FF6B6B','#FFD93D','#6BCB77','#4D96FF','#FF922B','#cc5de8','#20c997','#f06595'];
+
+  let html='';
+  sample.forEach((q,i)=>{
+    const c=colors[q.idx%8];
+    if(q.type==='fill'){
+      html+=`<div class="ex-section">
+        <h3 style="color:${c}">✏️ ${i+1}. Fill in: <em>${q.prep.en}</em> (${q.prep.ar})</h3>
+        <div class="ar-sub">أكملي بـ "${q.prep.en}"</div>
+        <div class="q-block" id="rv-b-${i}">
+          <div class="q-text">She waited ___ the right moment.
+            <input class="blank-input" id="rv-${i}" placeholder="___">
+          </div>
+          <div class="q-ar">انتظرت ___ اللحظة المناسبة.</div>
+          <div class="feedback" id="rv-fb-${i}"></div>
+        </div>
+        <button class="check-btn" onclick="checkRvFill(${i},'${q.prep.en}')">Check ✓</button>
+      </div>`;
+    } else if(q.type==='tf'){
+      html+=`<div class="ex-section">
+        <h3 style="color:${c}">✅ ${i+1}. True or False: <em>${q.prep.en}</em></h3>
+        <div class="ar-sub">صح أو خطأ؟</div>
+        <div class="q-block" id="rv-b-${i}">
+          <div class="q-text">"${q.prep.en}" is a preposition. / "${q.prep.en}" هو حرف جر.</div>
+          <div class="tf-row">
+            <button class="tf-btn" id="rv-t-${i}" onclick="selectRvTF(${i},'true')">✓ True / صح</button>
+            <button class="tf-btn" id="rv-f-${i}" onclick="selectRvTF(${i},'false')">✗ False / خطأ</button>
+          </div>
+          <div class="feedback" id="rv-fb-${i}"></div>
+        </div>
+        <button class="check-btn" onclick="checkRvTF(${i})">Check ✓</button>
+      </div>`;
+    } else {
+      html+=`<div class="ex-section">
+        <h3 style="color:${c}">✍️ ${i+1}. Write with: <em>${q.prep.en}</em> (${q.prep.ar})</h3>
+        <div class="ar-sub">اكتبي جملة باستخدام "${q.prep.en}"</div>
+        <div class="q-block" id="rv-b-${i}">
+          <textarea class="write-input" id="rv-${i}" placeholder="Write here..."></textarea>
+          <div class="feedback" id="rv-fb-${i}"></div>
+        </div>
+        <button class="check-btn" onclick="checkRvWrite(${i},'${q.prep.en}')">Submit ✓</button>
+      </div>`;
+    }
+  });
+  document.getElementById('reviewContent').innerHTML=html||'<p style="text-align:center;padding:40px;color:#888">Complete some lessons first! / أكملي بعض الدروس أولاً</p>';
+}
+
+const rvTF={};
+function selectRvTF(i,val){
+  rvTF[i]=val;
+  document.getElementById(`rv-t-${i}`).className='tf-btn'+(val==='true'?' selected-t':'');
+  document.getElementById(`rv-f-${i}`).className='tf-btn'+(val==='false'?' selected-f':'');
+}
+function checkRvFill(i,ans){
+  const inp=document.getElementById(`rv-${i}`);
+  const fb=document.getElementById(`rv-fb-${i}`);
+  const block=document.getElementById(`rv-b-${i}`);
+  if((inp.value||'').trim().toLowerCase()===ans.toLowerCase()){
+    block.className='q-block correct';fb.textContent='✓ Correct! صح';fb.className='feedback show ok';
+  } else {
+    block.className='q-block wrong';fb.textContent=`✗ Answer: "${ans}"`;fb.className='feedback show bad';
+  }
+}
+function checkRvTF(i){
+  const fb=document.getElementById(`rv-fb-${i}`);
+  const block=document.getElementById(`rv-b-${i}`);
+  if(rvTF[i]==='true'){
+    block.className='q-block correct';fb.textContent='✓ Correct! صح';fb.className='feedback show ok';
+  } else {
+    block.className='q-block wrong';fb.textContent='✗ Answer: True / صح';fb.className='feedback show bad';
+  }
+}
+function checkRvWrite(i,ans){
+  const val=(document.getElementById(`rv-${i}`).value||'').trim();
+  const fb=document.getElementById(`rv-fb-${i}`);
+  const block=document.getElementById(`rv-b-${i}`);
+  if(val.length>5&&val.toLowerCase().includes(ans)){
+    block.className='q-block correct';fb.textContent='✓ Great! ممتاز!';fb.className='feedback show ok';
+  } else {
+    block.className='q-block wrong';fb.textContent=`✗ Use "${ans}" in your sentence.`;fb.className='feedback show bad';
+  }
+}
+</script>
+</body>
+</html>
